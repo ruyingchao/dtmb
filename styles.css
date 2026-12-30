@@ -11,8 +11,6 @@
   --gold:#C8A24A;
   --gold-2:#E9D3A0;
   --line:#E6E1D5;
-  --wa:#25D366;
-  --tg:#2AABEE;
   --wx:#07C160;
   --shadow:0 12px 34px rgba(11,31,51,.09);
   --shadow-lg:0 24px 60px rgba(7,32,58,.18);
@@ -71,8 +69,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn-outline:hover{border-color:var(--ink);}
 
-.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.3)}
-.btn-tg{background:var(--tg);color:#fff;box-shadow:0 10px 26px rgba(42,171,238,.3)}
+.btn-tel{background:linear-gradient(135deg,#0E3355,#07203A);color:#fff;box-shadow:0 10px 26px rgba(7,32,58,.28)}
+.contact-card .btn-tel{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#3B2A05;box-shadow:0 10px 26px rgba(200,162,74,.32)}
 .btn-wx{background:var(--wx);color:#fff;box-shadow:0 10px 26px rgba(7,193,96,.28)}
 
 /* ---------- 顶部导航 ---------- */
@@ -251,31 +249,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .plan-fit b{color:var(--ink-2)}
 
-/* ---------- 方案 B 右侧：秒速直播下载 ---------- */
-.plan-b{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
-.dl-box{
-  background:#FFFDF6;border:1px dashed #E2D3AC;border-radius:12px;
-  padding:12px 12px 10px;text-align:center;
-}
-.dl-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.2px}
-.dl-note{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
-.dl-btn{width:100%;margin-top:9px;font-size:13px;padding:9px 12px}
-.dl-qr{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.dl-qr img{display:block;width:96px;height:96px;border-radius:6px;background:#fff}
-.dl-qr span{font-size:10.5px;color:var(--muted)}
-.dl-hint{margin-top:8px;font-size:10.5px;line-height:1.5;color:#A0803A;text-align:left}
-@media (min-width:600px){
-  .plan-b{grid-template-columns:minmax(0,1fr) 190px;gap:14px}
-}
-@media (min-width:900px){
-  .plan-b{grid-template-columns:minmax(0,1fr) 172px;gap:12px}
-  .dl-box{padding:10px 10px 8px}
-  .dl-name{font-size:14px}
-  .dl-note{font-size:11px}
-  .dl-btn{font-size:12.5px;padding:8px 10px}
-  .dl-qr img{width:84px;height:84px}
-}
-
 /* ---------- 赛马区 ---------- */
 .racing{
   background:
@@ -415,8 +388,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .mb svg{flex:0 0 auto;display:block}
 .mb span{white-space:nowrap}
-.mb-wa{background:var(--wa)}
-.mb-tg{background:var(--tg)}
+.mb-tel{background:linear-gradient(135deg,#0E3355,#07203A)}
 .mb-wx{background:var(--wx)}
 body{padding-bottom:74px}
 
@@ -484,9 +456,10 @@ body{padding-bottom:74px}
   .ch-wall b{font-size:14px}
   .ch-wall .no{font-size:11px;top:8px;left:10px}
 
-  .plans{grid-template-columns:1.08fr .92fr;gap:16px;align-items:start}
+  .plans{grid-template-columns:minmax(0,820px);gap:16px;align-items:start}
   .plan{padding:26px 24px 22px;height:auto}
   .plan-desc{min-height:46px}
+  .plans-single .ticks{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px}
 
   .racing-inner{grid-template-columns:1fr 1fr;gap:40px;align-items:center}
   .racing-media img{aspect-ratio:4/3}
@@ -512,31 +485,4 @@ body{padding-bottom:74px}
 /* 微信二维码块：宽屏不铺满整行 */
 @media (min-width:600px){
   .wx-qr-block{max-width:430px}
-}
-
-/* ---------- 方案 B 卡内「查看频道」入口 ---------- */
-.see-ch{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  margin-top:14px;padding:14px 16px;width:100%;
-  border:1px solid rgba(140,105,20,.18);border-radius:12px;
-  background:linear-gradient(135deg,var(--gold-2),var(--gold));
-  color:#3B2A05;font-size:16.5px;font-weight:800;letter-spacing:.6px;line-height:1.2;
-  text-decoration:none;box-shadow:0 9px 20px rgba(200,162,74,.3);
-  transition:transform .15s,box-shadow .2s,filter .2s;
-}
-.see-ch:hover{filter:brightness(1.04);box-shadow:0 12px 24px rgba(200,162,74,.4)}
-.see-ch:active{transform:translateY(1px)}
-.see-ch-arw{flex:0 0 auto;font-size:17px;font-weight:800}
-
-.racing-net{
-  margin-top:16px;font-size:12.5px;line-height:1.95;color:rgba(255,255,255,.9);
-  letter-spacing:.2px;
-}
-.racing-net b{color:var(--gold-2);font-weight:800;letter-spacing:.5px;white-space:nowrap}
-.racing-net em{font-style:normal;color:rgba(233,211,160,.5);padding:0 1px;white-space:nowrap}
-.racing-net span{white-space:nowrap}
-.racing-net .hl{
-  margin-left:6px;color:#3B2A05;font-weight:800;letter-spacing:.4px;
-  background:linear-gradient(135deg,var(--gold-2),var(--gold));
-  border-radius:999px;padding:2px 9px;
 }

@@ -1,24 +1,14 @@
 /* ==========================================================
-   联系方式配置已抽到 config.js（首页与频道页共用）
+   联系方式配置已抽到 config.js（电话 / 微信）
    改号码 / 微信号请直接改 config.js，本文件不用动
+   本站只做地面波天线业务，不再有 WhatsApp / Telegram / 下载
    ========================================================== */
-const CONTACT = window.DTMB_CONTACT || { whatsapp: "", telegram: "", wechat: "" };
-const WA_TEXT = window.DTMB_WA_TEXT || "你好，我在深圳，想咨询地面波天线安装，我的位置是：";
+const CONTACT = window.DTMB_CONTACT || { phone: "", wechat: "" };
 
-/* ---------- 生成 WhatsApp / Telegram 链接 ---------- */
-function waHref() {
-  const raw = String(CONTACT.whatsapp || "").trim();
-  if (!raw) return "";
-  // 直接填完整链接就原样使用（例如带 ?s=p 的推广链接）
-  if (/^https?:\/\//i.test(raw)) return raw;
-  const id = raw.replace(/^@/, "");
-  // 纯数字按手机号，其余按 WhatsApp 用户名
-  const target = /^\d{6,}$/.test(id) ? id : encodeURIComponent(id);
-  return `https://wa.me/${target}?text=${encodeURIComponent(WA_TEXT)}`;
-}
-function tgHref() {
-  const name = String(CONTACT.telegram || "").replace(/^@/, "").trim();
-  return name ? `https://t.me/${name}` : "";
+/* ---------- 电话链接 ---------- */
+function telHref() {
+  const digits = String(CONTACT.phone || "").replace(/\D/g, "");
+  return digits ? `tel:${digits}` : "";
 }
 
 /* ---------- 提示浮层 ---------- */
@@ -52,39 +42,17 @@ async function copyWechat() {
   }
 }
 
-/* ---------- 绑定所有联系入口 ---------- */
+/* ---------- 绑定联系入口 ---------- */
 function wireContacts() {
-  const wa = waHref();
-  const tg = tgHref();
+  const tel = telHref();
 
-  document.querySelectorAll('[data-contact="whatsapp"]').forEach((el) => {
-    if (wa) {
-      el.setAttribute("href", wa);
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener");
+  document.querySelectorAll('[data-contact="phone"]').forEach((el) => {
+    if (tel) {
+      el.setAttribute("href", tel);
     } else {
-      el.setAttribute("href", "#contact");
       el.addEventListener("click", (e) => {
-        if (!wa) {
-          e.preventDefault();
-          toast("WhatsApp 号码待填写");
-        }
-      });
-    }
-  });
-
-  document.querySelectorAll('[data-contact="telegram"]').forEach((el) => {
-    if (tg) {
-      el.setAttribute("href", tg);
-      el.setAttribute("target", "_blank");
-      el.setAttribute("rel", "noopener");
-    } else {
-      el.setAttribute("href", "#contact");
-      el.addEventListener("click", (e) => {
-        if (!tg) {
-          e.preventDefault();
-          toast("Telegram 待填写");
-        }
+        e.preventDefault();
+        toast("电话待填写");
       });
     }
   });
@@ -98,23 +66,6 @@ function wireContacts() {
 
   document.querySelectorAll("[data-wechat-id]").forEach((el) => {
     el.textContent = CONTACT.wechat || "—";
-  });
-}
-
-/* ---------- 微信内打开时的下载提示 ---------- */
-function wireDownload() {
-  const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
-  const link = document.querySelector(".dl-btn");
-  if (!link) return;
-
-  if (!isWeChat) return;
-
-  const hint = document.querySelector("[data-dl-hint]");
-  if (hint) hint.hidden = false;
-
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    toast("微信里请点右上角「···」，选「在浏览器打开」后再下载");
   });
 }
 
@@ -178,6 +129,5 @@ function wireChannelFit() {
 
 /* ---------- 启动 ---------- */
 wireContacts();
-wireDownload();
 wireChannelFit();
 wireReveal();

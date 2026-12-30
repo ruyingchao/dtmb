@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ruiyingchao.github.io/dtmb/sitemap.xml
+Sitemap: https://ruyingchao.github.io/dtmb/sitemap.xml
